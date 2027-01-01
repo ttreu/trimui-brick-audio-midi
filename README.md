@@ -87,7 +87,7 @@ To charge while the app is open, unplug the keyboard and wait until it says **Re
 
 The app writes `report.txt`, `log.txt`, `usb-info.txt`, `usb-role.txt`, `device-tree.dtb` and `recording-*.wav` to its own folder. They help with troubleshooting. Look through them before you share them, `usb-info.txt` contains details about your device.
 
-**Left and right swapped on the Brick:** if the Brick starts with the CB5 plugged in, the CB5 becomes sound card 0 and the built-in chip card 1. The switch `DAC Swap` of the built-in chip was then on, and left and right were swapped on the speakers and on the headphone jack of the Brick. Without the CB5 at startup it was off. Audio-Test now turns it off until the next restart (new, not yet checked on a device). The CB5 itself is not affected.
+**Left and right swapped on the Brick:** if the Brick starts with the CB5 plugged in, the CB5 becomes sound card 0 and the built-in chip card 1. The switch `DAC Swap` of the built-in chip was then on, and left and right were swapped on the speakers and on the headphone jack of the Brick. Without the CB5 at startup it was off. Audio-Test turns it off until the next restart. Checked on the Brick: left and right are then correct. The CB5 itself is not affected.
 
 **Known problem:** the built-in microphone does not open yet (`Invalid argument`).
 
