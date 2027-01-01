@@ -1,0 +1,7 @@
+{
+	"label": "Audio-Test",
+	"icon": "icon.png",
+	"iconsel": "icon.png",
+	"launch": "launch.sh",
+	"description": "Test audio, MIDI and USB ports"
+}
