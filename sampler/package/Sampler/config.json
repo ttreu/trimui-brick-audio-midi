@@ -1,0 +1,7 @@
+{
+	"label": "Sampler",
+	"icon": "icon.png",
+	"iconsel": "icon.png",
+	"launch": "launch.sh",
+	"description": "Record a sound and play it"
+}

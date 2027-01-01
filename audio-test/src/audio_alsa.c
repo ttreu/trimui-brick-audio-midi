@@ -161,6 +161,14 @@ static void limits(snd_pcm_t *p, const char *name) {
     snd_pcm_hw_params_dump(hw, o); snd_output_close(o); fflush(stderr);
 }
 
+int au_fast;
+static int fastIn(snd_pcm_t *p) {
+    snd_pcm_hw_params_t *q; snd_pcm_hw_params_alloca(&q); snd_pcm_uframes_t per = RATE / 100, buf = RATE * 12 / 100; int e;
+    if ((e = snd_pcm_hw_params_any(p, q)) < 0 || (e = snd_pcm_hw_params_set_access(p, q, SND_PCM_ACCESS_RW_INTERLEAVED)) < 0 || (e = snd_pcm_hw_params_set_format(p, q, SND_PCM_FORMAT_S16_LE)) < 0 ||
+        (e = snd_pcm_hw_params_set_channels(p, q, 2)) < 0 || (e = snd_pcm_hw_params_set_rate(p, q, RATE, 0)) < 0 || (e = snd_pcm_hw_params_set_period_size_near(p, q, &per, NULL)) < 0 ||
+        (e = snd_pcm_hw_params_set_buffer_size_near(p, q, &buf)) < 0 || (e = snd_pcm_hw_params(p, q)) < 0) return e;
+    fprintf(stderr, "Input: period %lu, buffer %lu frames\n", per, buf); return 0;
+}
 void *au_open(const Dev *d, int cap, char *err, int el) {
     int e;
     if (cap && d->ctl) { // switch the input on the adapter
@@ -176,7 +184,7 @@ void *au_open(const Dev *d, int cap, char *err, int el) {
     if ((e = snd_pcm_open(&p, d->pcm, cap ? SND_PCM_STREAM_CAPTURE : SND_PCM_STREAM_PLAYBACK, SND_PCM_NONBLOCK)) < 0) {
         snprintf(err, (size_t)el, "%s", snd_strerror(e)); return NULL;
     }
-    if ((e = snd_pcm_set_params(p, SND_PCM_FORMAT_S16_LE, SND_PCM_ACCESS_RW_INTERLEAVED, 2, RATE, 1, 120000)) < 0 ||
+    if (((e = cap && au_fast ? fastIn(p) : -1) < 0 && (e = snd_pcm_set_params(p, SND_PCM_FORMAT_S16_LE, SND_PCM_ACCESS_RW_INTERLEAVED, 2, RATE, 1, 120000)) < 0) ||
         (cap && (e = snd_pcm_start(p)) < 0)) {
         snprintf(err, (size_t)el, "%s", snd_strerror(e)); limits(p, d->pcm); snd_pcm_close(p); return NULL;
     }
