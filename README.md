@@ -12,9 +12,15 @@ Turn the TrimUI Brick (TG3040) into a small music machine: **connect a USB sound
 
 ![TrimUI Brick with a Cubilux CB5 on the top port and an Arturia KeyStep on the bottom port, music comes from a TP-7](setup.jpg)
 
+**Synth**
+
 ![Synth on the desktop: list of settings, wave, keyboard and measurements](synth/screenshot.png)
 
-*Synth, screenshot from the desktop version.*
+**Audio-Test**
+
+![Audio-Test on the demo signals: USB input 2, keyboard connected to the bottom port, MIDI note shown](audio-test/screenshot.png)
+
+*Screenshots from the desktop versions, Audio-Test with made-up signals.*
 
 Both apps are **for testing only**. Synth is not meant as an instrument for musicians, it shows what the hardware can do.
 
@@ -49,7 +55,7 @@ Not tested yet: other keyboards, battery life, the Brick Pro and other firmwares
 
 - **The headphone jack of the CB5 clicks** at the start of the first note after about a second of silence. It does the same on a Mac, so it is not the Brick. Its OUT jack does not click. Other sample rates, a lower device volume, keeping the input open and quiet noise did not solve it. Only an added tone did, and I did not want a hidden tone in the signal. If you know a setting for this chip (`0bda:4f26`), please open an issue.
 - **Chords sound slightly distorted on the headphone jack of the Brick**, even when played quietly. The same chords are clean through the CB5.
-- **Synth has occasional dropouts:** 6 in one session with the smallest buffer, 3 in the latest one, none in others. The cause is not known yet.
+- **Synth has occasional dropouts:** 6 in one session with the smallest buffer, 3 in the latest one, none in others. The latest 3 all came right after the start, before the keyboard was found, and none while playing. The cause is not confirmed yet.
 
 ## How it works
 
