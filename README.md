@@ -60,7 +60,7 @@ Not tested yet: other keyboards, battery life, the Brick Pro and other firmwares
 
 ## Known problems
 
-- **The headphone jack of the CB5 clicks** at the start of the first note after about a second of silence. It does the same on a Mac, so it is not the Brick. Its OUT jack does not click. Other sample rates, a lower device volume, keeping the input open and quiet noise did not solve it. Only an added tone did, and I did not want a hidden tone in the signal. If you know a setting for this chip (`0bda:4f26`), please open an issue.
+- **The headphone jack of the CB5 clicks** at the start of the first note after about a second of silence. It does the same on a Mac, so it is not the Brick. Its OUT jack does not click. Most likely the headphone output goes to sleep when it is quiet and clicks when it wakes up, but this is not confirmed. Other sample rates, a lower device volume, keeping the input open and quiet noise did not solve it. Only an added tone did, and I did not want a hidden tone in the signal. If you know a setting for this chip (`0bda:4f26`), please open an issue.
 - **Chords sound slightly distorted on the headphone jack of the Brick**, even when played quietly. The same chords are clean through the CB5.
 - **Synth has occasional dropouts:** 6 in one session with the smallest buffer, 3 in the latest one, none in others. The latest 3 all came right after the start, before the keyboard was found, and none while playing. The cause is not confirmed yet.
 
