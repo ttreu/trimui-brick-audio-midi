@@ -12,7 +12,7 @@ void au_scan(Devs *d, const char *r) {
     if (demo_plugged) {
         snprintf(d->usbname, 64, "Example adapter");
         add(d->in, &d->nin, "USB input 1 (Mono)", 1, 1); add(d->in, &d->nin, "USB input 2 (Stereo)", 2, 2);
-        add(d->out, &d->nout, "USB headphones", 2, 0);
+        add(d->out, &d->nout, "Interface Headphones", 2, 0);
     }
     add(d->in, &d->nin, "Brick microphone", 1, 0); add(d->out, &d->nout, "Brick", 2, 0);
 }

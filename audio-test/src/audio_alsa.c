@@ -131,7 +131,7 @@ void au_scan(Devs *d, const char *path) {
                 if (!usb) { if (!hasin++) { intern = x; snprintf(intern.label, 64, "Brick microphone"); } continue; }
                 if (!st) {
                     if (d->nout >= MAXDEV - 1) continue;
-                    if (usbout++) snprintf(x.label, 64, "USB headphones %d", usbout); else snprintf(x.label, 64, "USB headphones");
+                    if (!usbout++) snprintf(x.label, 64, "Interface Headphones"); else if (usbout == 2) snprintf(x.label, 64, "Interface Out"); else snprintf(x.label, 64, "Interface Out %d", usbout - 1); // the second one is the OUT jack of the CB5
                     d->out[d->nout++] = x;
                 } else if (sel && dev == 0) {
                     for (int k = 0; k < nitems && d->nin < MAXDEV - 1; k++) {

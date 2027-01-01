@@ -1,0 +1,7 @@
+{
+	"label": "Synth",
+	"icon": "icon.png",
+	"iconsel": "icon.png",
+	"launch": "launch.sh",
+	"description": "Play with a MIDI keyboard"
+}
